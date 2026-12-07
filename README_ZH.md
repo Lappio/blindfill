@@ -106,11 +106,24 @@ flowchart TB
 
 ## 快速开始
 
-### 环境要求
+### 方式一：直接发给你的 AI Agent（推荐）
+
+把下面这段提示词直接复制发给 **Antigravity**、**Claude Code** 或 **Codex**，即可自动完成克隆、构建、测试与接入：
+
+```text
+请帮我从 https://github.com/Lappio/blindfill 安装并接入 BlindFill：
+1. 将仓库克隆到 ~/Projects/blindfill（如已存在则拉取更新），执行 `npm install && npm run build && npm test` 确认全部测试通过；
+2. 先执行 `node dist/cli.mjs setup all --dry-run`，把即将接入或修改的本地 Agent 配置（Antigravity / Claude Code / Codex）列出来给我确认；
+3. 等我确认需要接入哪些 Agent 后，再执行对应的 `node dist/cli.mjs setup <target>`（会自动备份原有配置），最后运行 `blindfill status` 验证安装结果。
+```
+
+### 方式二：手动安装
+
+#### 环境要求
 - **Node.js 20+**（已在 Node 24 验证通过）
 - **macOS**（Keychain 复用依赖 `/usr/bin/security`；其余 `.env`/JSON/YAML/模板落盘与本地 Web 桥接兼容常见 POSIX 环境）
 
-### 克隆、构建与测试
+#### 克隆、构建与测试
 
 ```bash
 git clone https://github.com/Lappio/blindfill.git
@@ -120,7 +133,7 @@ npm run build
 npm test
 ```
 
-### 一键接入多 Agent
+#### 一键接入多 Agent
 
 先预览合并计划（`--dry-run`），确认后一键安装：
 

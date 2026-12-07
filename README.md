@@ -106,11 +106,24 @@ flowchart TB
 
 ## Quick Start
 
-### Requirements
+### Option 1: Send to Your AI Agent (Recommended)
+
+Copy and paste this prompt directly to **Antigravity**, **Claude Code**, or **Codex**:
+
+```text
+Please install and set up BlindFill from https://github.com/Lappio/blindfill on my machine:
+1. Clone the repo to ~/Projects/blindfill (or update it if it already exists), then run `npm install && npm run build && npm test` to verify everything passes.
+2. Run `node dist/cli.mjs setup all --dry-run` first and show me which local agent configs (Antigravity, Claude Code, Codex) will be updated.
+3. Ask me to confirm which agent(s) to integrate, then run the matching `node dist/cli.mjs setup <target>` command (existing configs are backed up automatically) and verify with `blindfill status`.
+```
+
+### Option 2: Manual Install
+
+#### Requirements
 - **Node.js 20+** (tested on Node 24)
 - **macOS** (Keychain reuse uses `/usr/bin/security`; core `.env`/JSON/YAML/template blind-fill & Web Bridge work on any POSIX OS)
 
-### Clone, Build & Verify
+#### Clone, Build & Verify
 
 ```bash
 git clone https://github.com/Lappio/blindfill.git
@@ -120,7 +133,7 @@ npm run build
 npm test
 ```
 
-### One-Command Multi-Agent Setup
+#### One-Command Multi-Agent Setup
 
 Preview what will be configured first (`--dry-run`), then install:
 
